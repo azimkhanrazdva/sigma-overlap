@@ -1,0 +1,13 @@
+title: WMIC with an Office parent
+level: high
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  tool:
+    Image|endswith: '\wbem\wmic.exe'
+  excel:
+    ParentImage|endswith: '\excel.exe'
+  word:
+    ParentImage|endswith: '\winword.exe'
+  condition: tool and (excel or word)

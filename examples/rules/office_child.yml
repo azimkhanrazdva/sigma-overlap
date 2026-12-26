@@ -1,0 +1,17 @@
+title: Office starts a system tool
+level: medium
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection_parent:
+    ParentImage|endswith:
+      - '\EXCEL.EXE'
+      - '\POWERPNT.EXE'
+      - '\WINWORD.EXE'
+  selection_child:
+    Image|endswith:
+      - '\cmd.exe'
+      - '\powershell.exe'
+      - '\wmic.exe'
+  condition: all of selection_*

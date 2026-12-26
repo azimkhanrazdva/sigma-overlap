@@ -1,0 +1,12 @@
+title: Unsigned helper.dll loaded
+level: high
+logsource:
+  product: windows
+  category: image_load
+detection:
+  selection:
+    ImageLoaded|endswith: '\helper.dll'
+  filter_legit:
+    ImageLoaded|startswith: 'C:\Program Files\Helper\'
+    SignatureStatus: Valid
+  condition: selection and not filter_legit

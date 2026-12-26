@@ -1,0 +1,11 @@
+title: Helper.dll loaded
+level: medium
+logsource:
+  product: windows
+  category: image_load
+detection:
+  selection:
+    ImageLoaded|endswith: '\helper.dll'
+  filter_path:
+    ImageLoaded|startswith: 'C:\Program Files\Helper\'
+  condition: selection and not filter_path
