@@ -75,7 +75,7 @@ The public rules, the emerging threats and the hunting rules of 22 December 2026
 
 For example, *Start Windows Service Via Net.EXE* (low) is inside *Net.EXE Execution* (low), and *Suspicious WMIC Execution Via
 Office Process* (high) is inside *Suspicious Microsoft Office Child Process* (high). Many of the 58 are old rules for one campaign
-that a general rule has caught up with.
+that a general rule has caught up with. The [full list](results/sigmahq-2026-12-22.md) has all pairs.
 
 **Are the proofs right?** Two checks that do not use the prover:
 
@@ -90,6 +90,12 @@ that a general rule has caught up with.
 - It compares conditions, not your data. If your logs never have the field `OriginalFileName`, more rules overlap in practice.
 - Regular expressions are compared only as text, so an overlap that depends on them can stay undecided.
 - Correlation rules are left out.
+
+## Related tools
+
+- [sigma-review](https://github.com/azimkhanrazdva/sigma-review): sigma-shift, sigma-holes and sigma-overlap together as a GitHub Action
+- [sigma-shift](https://github.com/azimkhanrazdva/sigma-shift): which events a changed Sigma rule no longer catches
+- [sigma-holes](https://github.com/azimkhanrazdva/sigma-holes): exclusions in Sigma rules that an attacker can use
 
 ## Кратко по-русски
 
